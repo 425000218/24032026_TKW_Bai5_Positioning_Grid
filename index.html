@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- Khai bao tai lieu HTML5 -->
+<html lang="vi">
+  <!-- Ngon ngu trang la tieng Viet -->
+  <head>
+    <!-- Bo ma ky tu UTF-8 de hien thi dung dau tieng Viet -->
+    <meta charset="UTF-8" />
+    <!-- Cau hinh viewport de giao dien responsive tren mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tieu de hien thi tren tab trinh duyet -->
+    <title>Dashboard Quản lý học tập với AI</title>
+    <!-- Toi uu ket noi som den Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Toi uu ket noi som den static host cua Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Nap 2 font dung cho dashboard -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Nap file CSS chinh -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Khung tong dashboard -->
+    <div class="dashboard">
+      <!-- Sidebar ben trai -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="brand-block">
+          <p class="brand-tag">NỀN TẢNG AI LMS</p>
+          <h1>StudyPilot</h1>
+        </div>
+
+        <nav class="nav" aria-label="Điều hướng chính">
+          <a class="nav-item active" href="#">Tổng quan</a>
+          <a class="nav-item" href="#">Lịch học</a>
+          <a class="nav-item" href="#">Tiến độ</a>
+          <a class="nav-item" href="#">Gợi ý AI</a>
+          <a class="nav-item" href="#">Báo cáo</a>
+        </nav>
+      </aside>
+
+      <!-- Vung noi dung ben phai -->
+      <section class="content-area" aria-label="Khu vực nội dung bên phải">
+        <!-- Header nam tren cung cua vung ben phai -->
+        <header class="header" aria-label="Tiêu đề trang">
+          <div class="header-title">
+            <p>Hệ thống học tập thông minh</p>
+            <h2>Dashboard quản lý học tập với AI</h2>
+          </div>
+          <button class="btn-primary" type="button">Tạo kế hoạch học</button>
+        </header>
+
+        <!-- Khu vuc noi dung chinh nam duoi header -->
+        <main class="main-content" aria-label="Nội dung chính">
+          <section class="stats-row" aria-label="Thống kê học tập">
+            <article class="stat-card">
+              <p class="card-label">Học viên đang hoạt động</p>
+              <div class="stat-main">
+                <span class="stat-icon" aria-hidden="true">👩‍🎓</span>
+                <p class="card-value">1,280</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <p class="card-label">Số buổi học hôm nay</p>
+              <div class="stat-main">
+                <span class="stat-icon" aria-hidden="true">📚</span>
+                <p class="card-value">36</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <p class="card-label">Gợi ý AI đã tạo</p>
+              <div class="stat-main">
+                <span class="stat-icon" aria-hidden="true">🤖</span>
+                <p class="card-value">542</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="lower-grid" aria-label="Bảng sinh viên và biểu đồ">
+            <article class="panel students-panel">
+              <h3>Danh sách sinh viên</h3>
+              <p>Thông tin học tập được cập nhật theo thời gian thực từ hệ thống AI.</p>
+              
+              <!-- Khung chứa các control tìm kiếm, lọc, phân trang -->
+              <div class="table-controls">
+                <!-- Ô tìm kiếm theo tên hoặc MSSV -->
+                <div class="control-group">
+                  <label for="searchInput">🔍 Tìm kiếm:</label>
+                  <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Tìm theo tên hoặc mã số SV..." 
+                    class="search-input"
+                  />
+                </div>
+
+                <!-- Dropdown lọc theo trạng thái -->
+                <div class="control-group">
+                  <label for="filterStatus">Lọc trạng thái:</label>
+                  <select id="filterStatus" class="filter-select">
+                    <option value="all">Tất cả</option>
+                    <option value="progress">Đang học</option>
+                    <option value="completed">Hoàn thành</option>
+                  </select>
+                </div>
+
+                <!-- Dropdown chọn số hàng trên trang -->
+                <div class="control-group">
+                  <label for="pageSize">Số hàng/trang:</label>
+                  <select id="pageSize" class="page-size-select">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Bảng dữ liệu sinh viên -->
+              <table class="student-table">
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Mã số SV</th>
+                    <th>Lớp</th>
+                    <th>Tiến độ</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Dữ liệu sẽ được render bởi JavaScript -->
+                </tbody>
+              </table>
+
+              <!-- Thông tin phân trang -->
+              <div class="pagination-info" id="paginationInfo">
+                Đang tải...
+              </div>
+
+              <!-- Các nút phân trang -->
+              <div class="pagination-controls" id="paginationControls">
+                <!-- Các nút sẽ được render bởi JavaScript -->
+              </div>
+            </article>
+
+            <article class="panel chart-panel">
+              <h3>Biểu đồ tiến độ theo tháng</h3>
+              <p>So sánh tỷ lệ hoàn thành mục tiêu và tỷ lệ hoàn thành thực tế của học viên.</p>
+
+              <div class="chart-legend" aria-label="Chú thích biểu đồ">
+                <span class="legend-item">
+                  <span class="legend-color target"></span>
+                  Mục tiêu
+                </span>
+                <span class="legend-item">
+                  <span class="legend-color actual"></span>
+                  Thực tế
+                </span>
+              </div>
+
+              <div class="bar-chart" role="img" aria-label="Biểu đồ cột tiến độ học tập theo tháng">
+                <div class="y-axis" aria-hidden="true">
+                  <span>100%</span>
+                  <span>80%</span>
+                  <span>60%</span>
+                  <span>40%</span>
+                  <span>20%</span>
+                  <span>0%</span>
+                </div>
+
+                <div class="plot-area">
+                  <div class="bars">
+                    <div class="group">
+                      <div class="bar target" style="--value: 76" data-value="76%"></div>
+                      <div class="bar actual" style="--value: 72" data-value="72%"></div>
+                      <p class="x-label">T1</p>
+                    </div>
+
+                    <div class="group">
+                      <div class="bar target" style="--value: 80" data-value="80%"></div>
+                      <div class="bar actual" style="--value: 75" data-value="75%"></div>
+                      <p class="x-label">T2</p>
+                    </div>
+
+                    <div class="group">
+                      <div class="bar target" style="--value: 84" data-value="84%"></div>
+                      <div class="bar actual" style="--value: 81" data-value="81%"></div>
+                      <p class="x-label">T3</p>
+                    </div>
+
+                    <div class="group">
+                      <div class="bar target" style="--value: 88" data-value="88%"></div>
+                      <div class="bar actual" style="--value: 86" data-value="86%"></div>
+                      <p class="x-label">T4</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </section>
+    </div>
+    <!-- Nap file JavaScript cho chuc nang bang sinh vien -->
+    <script src="script.js"></script>
+  </body>
+</html>

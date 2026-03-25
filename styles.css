@@ -1,0 +1,1172 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* Khai bao cac bien dung chung cho toan bo giao dien */
+:root {
+  /* Chieu rong co dinh cua cot sidebar ben trai */
+  --sidebar-width: 260px;
+  /* Chieu cao co dinh cua header ben phai */
+  --header-height: 70px;
+  /* Mau trang dung cho cac be mat nhu sidebar va header */
+  --surface: #ffffff;
+  /* Mau xam nhat cho khu main content */
+  --content-bg: #f2f2f2;
+  /* Mau vien nhe de phan tach cac khu vuc */
+  --line: #e6e6e6;
+  /* Mau nhan cho cac thanh phan AI */
+  --accent: #0f766e;
+  /* Mau chu chinh */
+  --text-main: #1f2937;
+  /* Mau chu phu */
+  --text-soft: #6b7280;
+  /* Bo goc card theo yeu cau */
+  --card-radius: 12px;
+  /* Bong do nhe tao cam giac hien dai */
+  --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Dat lai box model de tinh kich thuoc de dang hon */
+* {
+  /* Chieu rong/chieu cao bao gom ca padding va border */
+  box-sizing: border-box;
+}
+
+/* Thiet lap nen tang cho toan trang */
+body {
+  /* Bo margin mac dinh cua trinh duyet */
+  margin: 0;
+  /* Luon cao it nhat bang chieu cao man hinh */
+  min-height: 100vh;
+  /* Font chu chinh cua giao dien */
+  font-family: "Inter", "Manrope", sans-serif;
+  color: var(--text-main);
+}
+
+/* Khung tong dashboard gom 2 cot: sidebar + phan noi dung */
+.dashboard {
+  /* Dam bao dashboard cao full man hinh */
+  min-height: 100vh;
+  /* Bat che do Grid */
+  display: grid;
+  /* Cot trai 260px, cot phai chiem phan con lai */
+  grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+/* Sidebar ben trai */
+.sidebar {
+  /* Nen mau trang */
+  background: var(--surface);
+  /* Vien phai de tach voi noi dung ben phai */
+  border-right: 1px solid var(--line);
+  padding: 20px 16px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+}
+
+/* Nhom thuong hieu trong sidebar */
+.brand-block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: #f9fafb;
+}
+
+.brand-tag {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.brand-block h1 {
+  margin: 8px 0 0;
+  font-size: 1.2rem;
+}
+
+/* Menu dieu huong */
+.nav {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: #065f46;
+}
+
+/* Khu vuc ben phai (gom header + main content) */
+.content-area {
+  /* Dung Grid long de chia 2 hang */
+  display: grid;
+  /* Hang tren cao 70px (header), hang duoi chiem con lai */
+  grid-template-rows: var(--header-height) 1fr;
+  /* Dam bao vung ben phai cao full man hinh */
+  min-height: 100vh;
+}
+
+/* Header ben phai */
+.header {
+  /* Nen mau trang */
+  background: var(--surface);
+  /* Vien duoi de tach voi khu main content */
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.header-title p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.header-title h2 {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Vung noi dung chinh */
+.main-content {
+  /* Nen xam nhat theo yeu cau */
+  background: var(--content-bg);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Hang the thong ke dung Grid: 3 cot bang nhau */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Tung the thong ke */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.card-label {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.card-value {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+/* Noi dung chinh trong card: can giua icon + so theo chieu ngang bang Flexbox */
+.stat-main {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stat-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Khu vuc ben duoi: chia 2 cot 70% va 30% */
+.lower-grid {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 14px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: 18px;
+  min-height: 220px;
+  box-shadow: var(--card-shadow);
+}
+
+.panel h3 {
+  margin: 0;
+}
+
+.panel p {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+}
+
+/* Khung chua cac control tim kiem, loc, phan trang */
+.table-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* Nhom control (tim kiem, loc, phan trang) */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-group label {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* Truong nhap tim kiem */
+.search-input {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 200px;
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+/* Dropdown loc trang thai */
+.filter-select,
+.page-size-select {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.filter-select:focus,
+.page-size-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+/* Bang sinh vien */
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.student-table th,
+.student-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.student-table th {
+  color: var(--text-soft);
+  font-weight: 700;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover effect tren header - chi ra co the sap xep */
+.student-table th:hover {
+  background-color: #f3f4f6;
+}
+
+/* Huy chuong trang thai */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.progress {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+/* Thong tin phan trang */
+.pagination-info {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* Khung chua cac nut phan trang */
+.pagination-controls {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Nut phan trang */
+.pagination-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background: #f3f4f6;
+  border-color: var(--accent);
+}
+
+.pagination-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chu thich bieu do */
+.chart-legend {
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-color.target {
+  background: #14b8a6;
+}
+
+.legend-color.actual {
+  background: #2563eb;
+}
+
+/* Khung bieu do cot voi truc ngang/doc */
+.bar-chart {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  min-height: 240px;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  padding-bottom: 24px;
+}
+
+.plot-area {
+  position: relative;
+  border-left: 2px solid #94a3b8;
+  border-bottom: 2px solid #94a3b8;
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    to top,
+    #f8fafc,
+    #f8fafc 1px,
+    #ffffff 1px,
+    #ffffff 40px
+  );
+  padding: 10px 8px 0;
+}
+
+.bars {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.group {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.bar {
+  width: 18px;
+  height: calc(var(--value) * 1%);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+}
+
+.bar.target {
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 100%);
+}
+
+.bar.actual {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+}
+
+.bar::after {
+  content: attr(data-value);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: #334155;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.x-label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN - Mobile, Tablet, Desktop */
+/* ============================================ */
+
+/* --- BREAKPOINT 1: Mobile neu hon 480px --- */
+@media (max-width: 480px) {
+  /* Chuyen layout tong ve 1 cot */
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  /* An sidebar tren dien thoai nho */
+  .sidebar {
+    display: none;
+  }
+
+  /* Header co the dep tren man hinh nho */
+  .header {
+    height: auto;
+    min-height: var(--header-height);
+    padding: 8px 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-title p {
+    font-size: 0.7rem;
+  }
+
+  .header-title h2 {
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+
+  /* Cac the thong ke xep chong theo chieu doc */
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .card-value {
+    font-size: 1.5rem;
+  }
+
+  .stat-icon {
+    font-size: 1.3rem;
+  }
+
+  /* Bang va bieu do xep 1 cot */
+  .lower-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .panel h3 {
+    font-size: 1rem;
+  }
+
+  .panel p {
+    font-size: 0.85rem;
+  }
+
+  /* Bang sinh vien toi uu cho mobile nho */
+  .student-table {
+    font-size: 0.8rem;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 8px 6px;
+    font-size: 0.75rem;
+  }
+
+  .status-badge {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+  }
+
+  /* Bien do co chieu rong nho */
+  .bar-chart {
+    grid-template-columns: 32px 1fr;
+    min-height: 180px;
+  }
+
+  .y-axis {
+    font-size: 0.7rem;
+    padding-bottom: 20px;
+  }
+
+  .bars {
+    gap: 6px;
+  }
+
+  .bar {
+    width: 10px;
+  }
+
+  /* Controls bang tim kiem mobile nho */
+  .table-controls {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .control-group {
+    width: 100%;
+  }
+
+  .control-group label {
+    font-size: 0.8rem;
+  }
+
+  .search-input,
+  .filter-select,
+  .page-size-select {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Phan trang compact */
+  .pagination-info {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .pagination-controls {
+    gap: 2px;
+  }
+
+  .pagination-btn {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+
+  /* Main content co padding nho */
+  .main-content {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* Khu vuc ben phai */
+  .content-area {
+    min-height: 100vh;
+  }
+}
+
+/* --- BREAKPOINT 2: Mobile chuan (480px - 768px) --- */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Layout mobile chuan */
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  /* An sidebar tren mobile */
+  .sidebar {
+    display: none;
+  }
+
+  /* Header co padding va kich co phu hop */
+  .header {
+    height: auto;
+    min-height: var(--header-height);
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .header-title p {
+    font-size: 0.75rem;
+  }
+
+  .header-title h2 {
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Cac the thong ke xep theo chieu doc */
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .card-value {
+    font-size: 1.6rem;
+  }
+
+  /* Hang duoi: bang va bieu do xep 1 cot */
+  .lower-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  /* Bang sinh vien phu hop mobile */
+  .student-table {
+    font-size: 0.85rem;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 9px 7px;
+    font-size: 0.82rem;
+  }
+
+  /* Bien do phu hop lay man hinh mobile */
+  .bar-chart {
+    grid-template-columns: 38px 1fr;
+    min-height: 200px;
+  }
+
+  .bars {
+    gap: 8px;
+  }
+
+  .bar {
+    width: 12px;
+  }
+
+  /* Controls bang tim kiem */
+  .table-controls {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .search-input,
+  .filter-select,
+  .page-size-select {
+    width: 100%;
+  }
+
+  .pagination-controls {
+    gap: 4px;
+  }
+
+  .pagination-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .main-content {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .content-area {
+    min-height: 100vh;
+  }
+}
+
+/* --- BREAKPOINT 3: Tablet (768px - 1024px) --- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Sidebar an, content full width */
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  /* Header co khong gian thoang */
+  .header {
+    padding: 12px 18px;
+  }
+
+  .header-title h2 {
+    font-size: 1.15rem;
+  }
+
+  .btn-primary {
+    padding: 9px 16px;
+    font-size: 0.92rem;
+  }
+
+  /* Cac the thong ke co the hien 2-3 cot tren tablet */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .card-value {
+    font-size: 1.7rem;
+  }
+
+  /* Bang va bieu do: 60% va 40% */
+  .lower-grid {
+    grid-template-columns: 6fr 4fr;
+    gap: 14px;
+  }
+
+  .panel {
+    padding: 18px;
+    min-height: 240px;
+  }
+
+  /* Bang sinh vien */
+  .student-table {
+    font-size: 0.9rem;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+
+  /* Bien do phu hop tablet */
+  .bar-chart {
+    grid-template-columns: 42px 1fr;
+    min-height: 240px;
+  }
+
+  .y-axis {
+    font-size: 0.8rem;
+  }
+
+  /* Controls bang */
+  .table-controls {
+    flex-direction: row;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .control-group {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-input,
+  .filter-select,
+  .page-size-select {
+    width: 100%;
+  }
+
+  .pagination-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .main-content {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .content-area {
+    min-height: 100vh;
+  }
+}
+
+/* --- BREAKPOINT 4: Tablet lon (1024px - 1280px) --- */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  /* Sidebar hinh thi nhung co the co chieu rong gap khong */
+  .sidebar {
+    padding: 18px 14px;
+  }
+
+  .brand-block {
+    padding: 12px;
+  }
+
+  .brand-block h1 {
+    font-size: 1.15rem;
+  }
+
+  .nav-item {
+    padding: 9px 10px;
+    font-size: 0.95rem;
+  }
+
+  /* Header */
+  .header {
+    padding: 14px 18px;
+  }
+
+  .btn-primary {
+    padding: 9px 16px;
+  }
+
+  /* Cac the thong ke 2-3 cot */
+  .stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  /* Bang 70% bieu do 30% */
+  .lower-grid {
+    grid-template-columns: 7fr 3fr;
+    gap: 14px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  /* Bang sinh vien toi uu */
+  .student-table {
+    font-size: 0.9rem;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 10px 8px;
+  }
+
+  /* Bien do */
+  .bar-chart {
+    grid-template-columns: 46px 1fr;
+  }
+
+  /* Controls bang */
+  .table-controls {
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .control-group {
+    flex: 0 1 auto;
+  }
+
+  .main-content {
+    padding: 20px;
+    gap: 16px;
+  }
+}
+
+/* --- BREAKPOINT 5: Desktop nho (1280px - 1600px) --- */
+@media (min-width: 1281px) and (max-width: 1600px) {
+  /* Giao dien chinh chi dinh */
+  .dashboard {
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+  }
+
+  /* Header va content */
+  .header {
+    padding: 0 24px;
+  }
+
+  .btn-primary {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+  }
+
+  /* Cac the thong ke 3 cot */
+  .stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  /* Bang 70% bieu do 30% */
+  .lower-grid {
+    grid-template-columns: 7fr 3fr;
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  /* Bang va paginate */
+  .student-table {
+    font-size: 0.92rem;
+  }
+
+  .table-controls {
+    gap: 14px;
+  }
+
+  .pagination-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .main-content {
+    padding: 24px;
+    gap: 18px;
+  }
+}
+
+/* --- BREAKPOINT 6: Desktop lon (>= 1600px) --- */
+@media (min-width: 1601px) {
+  /* Giao dien toi uu danh cho man hinh lon */
+  .dashboard {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .sidebar {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .brand-block {
+    padding: 16px;
+  }
+
+  .brand-block h1 {
+    font-size: 1.35rem;
+  }
+
+  .nav-item {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  /* Header co khoang cach lon */
+  .header {
+    padding: 0 28px;
+    gap: 16px;
+  }
+
+  .header-title h2 {
+    font-size: 1.25rem;
+  }
+
+  .btn-primary {
+    padding: 11px 20px;
+    font-size: 0.96rem;
+  }
+
+  /* Cac the thong ke co khong gian thoang */
+  .stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .card-value {
+    font-size: 1.9rem;
+  }
+
+  .stat-icon {
+    font-size: 1.8rem;
+  }
+
+  /* Bang 70% bieu do 30% */
+  .lower-grid {
+    grid-template-columns: 7fr 3fr;
+    gap: 18px;
+  }
+
+  .panel {
+    padding: 22px;
+    min-height: 280px;
+  }
+
+  .panel h3 {
+    font-size: 1.2rem;
+  }
+
+  .panel p {
+    font-size: 0.95rem;
+  }
+
+  /* Bang sinh vien rong rong */
+  .student-table {
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 12px 10px;
+    font-size: 0.94rem;
+  }
+
+  .student-table th {
+    font-weight: 700;
+  }
+
+  /* Bien do lon */
+  .bar-chart {
+    grid-template-columns: 50px 1fr;
+    min-height: 280px;
+  }
+
+  .y-axis {
+    font-size: 0.85rem;
+  }
+
+  .bars {
+    gap: 14px;
+  }
+
+  .bar {
+    width: 20px;
+  }
+
+  /* Controls bang */
+  .table-controls {
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .control-group {
+    flex: 0 1 auto;
+  }
+
+  .search-input {
+    min-width: 280px;
+  }
+
+  .pagination-info {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+
+  .pagination-btn {
+    padding: 9px 14px;
+    font-size: 0.88rem;
+  }
+
+  .main-content {
+    padding: 28px;
+    gap: 20px;
+  }
+
+  .content-area {
+    min-height: 100vh;
+  }
+}
+
